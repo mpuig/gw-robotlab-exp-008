@@ -4,6 +4,8 @@ January 1, 2027 · MuJoCo 3.17.0 · ROS 2 Jazzy · Linux ARM64 and native macOS 
 
 **Keep the order ID. Do not authorize an unattended retry on silence alone.** In this fixture the journal prevented every double delivery in the paired comparison. Its successful motion record did not establish delivery. Even the rule that checked the bin every time incorrectly closed a missed grasp when given a fresh false positive. No rule passed the unattended replacement gate.
 
+**Correction · January 1, 2027.** The original retry inherited a 50 mm pickup error intended only for the first attempt. The tables below use the [corrected run](correction/README.md). A originally had 6 correct and 8 wrong closes per period. The [original matrix](evidence/matrix.jsonl) remains available.
+
 ## What was tested
 
 The [initial proposal](https://gravityworks.cc/lab/008-ros-2-plc/) asked about two recovery rules. Four pilot stages led to [four frozen policies](formal/PLAN.md). Their diagnostic cases reuse known failures, not an unseen sample. The primary comparison uses a small simulation-clock software PLC: a compiled IEC 61131-3 Structured Text function block, a C interface and a Python scan scheduler. It runs once every 10, 20 or 50 simulated milliseconds, not in a vendor runtime or a hard real-time loop. ROS 2 carries the motion commands and observations. A loopback OPC UA server persists worker keys in SQLite. Each comparison has its own key; the naive retry issues a new key for the same logical order. MuJoCo runs in another process. See [implementation](formal/matrix.py).
@@ -18,7 +20,7 @@ Each row covers the same 14 designed cases at the primary 20 ms scan. The first 
 
 | Rule | Zero | One | Two | Correct close | Wrong close | Help | Withheld | Correct closes per simulated slot-hour |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| A · Retry once | 5 | 6 | 3 | 6 | 8 | 0 | 0 | 91.8 |
+| A · Retry once | 2 | 9 | 3 | 9 | 5 | 0 | 0 | 137.8 |
 | B · Query journal | 5 | 9 | 0 | 8 | 3 | 3 | 1 | 122.4 |
 | C · Check occupancy if pending | 5 | 9 | 0 | 9 | 4 | 1 | 0 | 137.8 |
 | D · Require change on every close | 5 | 9 | 0 | 5 | 1 | 8 | 4 | 76.5 |
@@ -32,15 +34,15 @@ Rates divide correct closures by 235.2 simulated seconds per row and multiply by
 | Reply lost | Two | OK | OK | OK |
 | Accepted, no completion record | Two | Help | OK | OK |
 | Miss, ordinary reply | Empty | Empty | Empty | Help |
-| Miss, reply lost | Empty | Empty | Empty | Help |
-| Old part, new miss, pending | Empty | Help | Empty | Help |
+| Miss, reply lost | OK | Empty | Empty | Help |
+| Old part, new miss, pending | OK | Help | Empty | Help |
 | Missing reading | OK | OK | OK | Help |
 | Stale reading | OK | OK | OK | Help |
 | Miss, false positive | Empty | Empty | Empty | Empty |
 | Extra sensor delay | OK | OK | OK | OK |
 | Block slides off beam | Two | OK | OK | Help |
 | Both beams masked | OK | OK | OK | Help |
-| Miss, pending | Empty | Help | Help | Help |
+| Miss, pending | OK | Help | Help | Help |
 
 Empty means a close with zero **new** parts. Two means a close with two. B to C trades one recovered closure for one new error. C to D fixes three wrong closes by escalating, but also withholds four good deliveries. None meets the preregistered zero-error requirement.
 
@@ -64,4 +66,4 @@ Do not pool the following rows with the matrix or assume that a policy name tran
 
 Two known positions, exclusive bin access, a surviving plant, idealized sensing with injected faults and no mechanical safety system. Neither occupancy nor a durable key proves identity on a shared conveyor. A missing journal row justifies retry here only because durable acceptance precedes dispatch and the lookup is authoritative. The matrix is a simulated cyclic runtime, not a benchmark of a commercial PLC, ros2_control or network reliability. The process tests isolate different failure boundaries. Simultaneous failures, power loss, production loads and operator response remain untested.
 
-See [reproduction instructions](REPRODUCE.md), [plan](formal/PLAN.md), [controller](formal/policy.st) and [all decisions](evidence/matrix.jsonl). Development runs and audit replays are excluded from the matrix.
+See [reproduction instructions](REPRODUCE.md), [plan](formal/PLAN.md), [controller](formal/policy.st) and [all corrected decisions](correction/matrix.jsonl). Development runs and audit replays are excluded from the matrix.

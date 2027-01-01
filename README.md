@@ -1,6 +1,8 @@
 # EXP-008 · When the PLC and the robot disagree
 
-**Completed simulation study.** Read the [results](REPORT.md), [frozen comparison](formal/PLAN.md), [decision records](evidence/matrix.jsonl) and [reproduction steps](REPRODUCE.md). The cyclic comparison covers 168 orders. Separate studies kill the [supervisor](stream/README.md), [motion executor](integration/README.md) and order worker. There is no physical machine or safety PLC.
+**Completed simulation study.** Read the [results](REPORT.md), [frozen comparison](formal/PLAN.md), [corrected decision records](correction/matrix.jsonl) and [reproduction steps](REPRODUCE.md). The cyclic comparison covers 168 orders. Separate studies kill the [supervisor](stream/README.md), [motion executor](integration/README.md) and order worker. There is no physical machine or safety PLC.
+
+**January 1, 2027 correction:** A one-attempt pickup offset leaked into the retry. Read the [paired comparison and regression test](correction/README.md) before using the original files. The locked runner reproduces the original behavior; use `sh correction/run.sh NEW-NAME` for the corrected comparison.
 
 ## Pilot 1 · A silent order
 

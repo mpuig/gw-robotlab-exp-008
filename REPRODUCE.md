@@ -14,7 +14,11 @@ python3 -B formal/check.py
 
 The checker verifies the 168 keys, lookup and retry branches, scan rounding, delivered reading age and rule outcomes. It computes counts and timing from the exported records. The original per-step eight-corner and MCAP checks require a simulation run. The image ID in `formal/IMAGE` identifies the local build, not a registry reference. Rebuilds need not have the same image ID. All output paths below must be new.
 
-## Primary cyclic comparison
+## Corrected cyclic comparison
+
+After building the original image, follow [the correction instructions](correction/README.md). Use `python3 -B -m correction.check` to compare both saved matrices. The original checker above intentionally reads the original matrix only.
+
+## Original cyclic comparison
 
 ```sh
 sh stack/bench.sh build
