@@ -1,0 +1,13 @@
+{
+  "counts": {
+    "/beams": 2254,
+    "/drive_state": 2247,
+    "/events": 79,
+    "/joint_states": 2247,
+    "/judge": 2254,
+    "/targets": 3140,
+    "/tf": 9
+  },
+  "digest": "b42f8e0673e15be7fb4940469a7e0f05600ea99a8024d3c573918d9afe3e7d74",
+  "plan_sha256": "b3ff819646941369336135b25b459bda567ffad5cdbcdca7b466ad7e2ad79b35"
+}

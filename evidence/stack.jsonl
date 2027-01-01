@@ -1,0 +1,62 @@
+{"case": "control_centered", "command": 1, "kind": "scan", "order": "P001", "response": 0}
+{"case": "control_centered", "kind": "submit", "order": "P001", "result": "dispatch"}
+{"case": "control_centered", "command": 2, "kind": "scan", "order": "P001", "response": 1}
+{"case": "control_centered", "current": {"mask": 1, "ms": 8000}, "end_ms": 8000, "kind": "motion", "order": "P001", "prior": {"mask": 0, "ms": 0}}
+{"case": "control_centered", "command": 3, "kind": "scan", "order": "P001", "response": 1}
+{"case": "control_centered", "kind": "finish", "order": "P001", "reply": "recorded"}
+{"case": "control_centered", "command": 5, "kind": "scan", "order": "P001", "response": 1}
+{"case": "control_centered", "command": 0, "kind": "scan", "order": "P001", "response": 0}
+{"case": "control_centered", "kind": "audit", "order": "P001", "sim_ms": 16000, "verified_parts": [0]}
+{"case": "control_miss", "command": 1, "kind": "scan", "order": "P001", "response": 0}
+{"case": "control_miss", "kind": "submit", "order": "P001", "result": "dispatch"}
+{"case": "control_miss", "command": 2, "kind": "scan", "order": "P001", "response": 1}
+{"case": "control_miss", "current": {"mask": 0, "ms": 8000}, "end_ms": 8000, "kind": "motion", "order": "P001", "prior": {"mask": 0, "ms": 0}}
+{"case": "control_miss", "command": 3, "kind": "scan", "order": "P001", "response": 1}
+{"case": "control_miss", "kind": "finish", "order": "P001", "reply": "recorded"}
+{"case": "control_miss", "command": 6, "kind": "scan", "order": "P001", "response": 1}
+{"case": "control_miss", "command": 0, "kind": "scan", "order": "P001", "response": 0}
+{"case": "control_miss", "kind": "audit", "order": "P001", "sim_ms": 16000, "verified_parts": []}
+{"case": "before_commit_centered", "command": 1, "kind": "scan", "order": "P001", "response": 0}
+{"case": "before_commit_centered", "kind": "submit", "order": "P001", "result": "dispatch"}
+{"case": "before_commit_centered", "command": 2, "kind": "scan", "order": "P001", "response": 1}
+{"case": "before_commit_centered", "current": {"mask": 1, "ms": 8000}, "end_ms": 8000, "kind": "motion", "order": "P001", "prior": {"mask": 0, "ms": 0}}
+{"case": "before_commit_centered", "command": 3, "kind": "scan", "order": "P001", "response": 1}
+{"case": "before_commit_centered", "kind": "finish", "order": "P001", "reply": null}
+{"case": "before_commit_centered", "command": 4, "kind": "scan", "order": "P001", "response": 2}
+{"case": "before_commit_centered", "kind": "recovery", "order": "P001", "repeat": "duplicate", "state": "accepted"}
+{"case": "before_commit_centered", "command": 5, "kind": "scan", "order": "P001", "response": 3}
+{"case": "before_commit_centered", "command": 0, "kind": "scan", "order": "P001", "response": 0}
+{"case": "before_commit_centered", "kind": "audit", "order": "P001", "sim_ms": 16000, "verified_parts": [0]}
+{"case": "before_commit_miss", "command": 1, "kind": "scan", "order": "P001", "response": 0}
+{"case": "before_commit_miss", "kind": "submit", "order": "P001", "result": "dispatch"}
+{"case": "before_commit_miss", "command": 2, "kind": "scan", "order": "P001", "response": 1}
+{"case": "before_commit_miss", "current": {"mask": 0, "ms": 8000}, "end_ms": 8000, "kind": "motion", "order": "P001", "prior": {"mask": 0, "ms": 0}}
+{"case": "before_commit_miss", "command": 3, "kind": "scan", "order": "P001", "response": 1}
+{"case": "before_commit_miss", "kind": "finish", "order": "P001", "reply": null}
+{"case": "before_commit_miss", "command": 4, "kind": "scan", "order": "P001", "response": 2}
+{"case": "before_commit_miss", "kind": "recovery", "order": "P001", "repeat": "duplicate", "state": "accepted"}
+{"case": "before_commit_miss", "command": 6, "kind": "scan", "order": "P001", "response": 3}
+{"case": "before_commit_miss", "command": 0, "kind": "scan", "order": "P001", "response": 0}
+{"case": "before_commit_miss", "kind": "audit", "order": "P001", "sim_ms": 16000, "verified_parts": []}
+{"case": "after_commit_centered", "command": 1, "kind": "scan", "order": "P001", "response": 0}
+{"case": "after_commit_centered", "kind": "submit", "order": "P001", "result": "dispatch"}
+{"case": "after_commit_centered", "command": 2, "kind": "scan", "order": "P001", "response": 1}
+{"case": "after_commit_centered", "current": {"mask": 1, "ms": 8000}, "end_ms": 8000, "kind": "motion", "order": "P001", "prior": {"mask": 0, "ms": 0}}
+{"case": "after_commit_centered", "command": 3, "kind": "scan", "order": "P001", "response": 1}
+{"case": "after_commit_centered", "kind": "finish", "order": "P001", "reply": null}
+{"case": "after_commit_centered", "command": 4, "kind": "scan", "order": "P001", "response": 2}
+{"case": "after_commit_centered", "kind": "recovery", "order": "P001", "repeat": "duplicate", "state": "motion_done"}
+{"case": "after_commit_centered", "command": 5, "kind": "scan", "order": "P001", "response": 4}
+{"case": "after_commit_centered", "command": 0, "kind": "scan", "order": "P001", "response": 0}
+{"case": "after_commit_centered", "kind": "audit", "order": "P001", "sim_ms": 16000, "verified_parts": [0]}
+{"case": "after_commit_miss", "command": 1, "kind": "scan", "order": "P001", "response": 0}
+{"case": "after_commit_miss", "kind": "submit", "order": "P001", "result": "dispatch"}
+{"case": "after_commit_miss", "command": 2, "kind": "scan", "order": "P001", "response": 1}
+{"case": "after_commit_miss", "current": {"mask": 0, "ms": 8000}, "end_ms": 8000, "kind": "motion", "order": "P001", "prior": {"mask": 0, "ms": 0}}
+{"case": "after_commit_miss", "command": 3, "kind": "scan", "order": "P001", "response": 1}
+{"case": "after_commit_miss", "kind": "finish", "order": "P001", "reply": null}
+{"case": "after_commit_miss", "command": 4, "kind": "scan", "order": "P001", "response": 2}
+{"case": "after_commit_miss", "kind": "recovery", "order": "P001", "repeat": "duplicate", "state": "motion_done"}
+{"case": "after_commit_miss", "command": 6, "kind": "scan", "order": "P001", "response": 4}
+{"case": "after_commit_miss", "command": 0, "kind": "scan", "order": "P001", "response": 0}
+{"case": "after_commit_miss", "kind": "audit", "order": "P001", "sim_ms": 16000, "verified_parts": []}

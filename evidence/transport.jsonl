@@ -1,0 +1,6 @@
+{"beams": [true, false], "decision": "close", "fault": "control", "finish_reply": "recorded", "journal": "motion_done", "miss": false, "read_ms": 8000, "resubmit": "duplicate", "verified_parts": [0]}
+{"beams": [false, false], "decision": "help", "fault": "control", "finish_reply": "recorded", "journal": "motion_done", "miss": true, "read_ms": 8000, "resubmit": "duplicate", "verified_parts": []}
+{"beams": [true, false], "decision": "close", "fault": "before_commit", "finish_reply": null, "journal": "accepted", "miss": false, "read_ms": 8000, "resubmit": "duplicate", "verified_parts": [0]}
+{"beams": [false, false], "decision": "help", "fault": "before_commit", "finish_reply": null, "journal": "accepted", "miss": true, "read_ms": 8000, "resubmit": "duplicate", "verified_parts": []}
+{"beams": [true, false], "decision": "close", "fault": "after_commit", "finish_reply": null, "journal": "motion_done", "miss": false, "read_ms": 8000, "resubmit": "duplicate", "verified_parts": [0]}
+{"beams": [false, false], "decision": "help", "fault": "after_commit", "finish_reply": null, "journal": "motion_done", "miss": true, "read_ms": 8000, "resubmit": "duplicate", "verified_parts": []}

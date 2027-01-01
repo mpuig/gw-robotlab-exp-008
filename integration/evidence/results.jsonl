@@ -1,0 +1,7 @@
+{"age_ms": 0, "case": "fresh", "decision": "close", "restart_probe": null, "result": "accept", "shadow": "close", "targets": 800, "verified": [0]}
+{"age_ms": 100, "case": "boundary", "decision": "close", "restart_probe": null, "result": "accept", "shadow": "close", "targets": 800, "verified": [0]}
+{"age_ms": 101, "case": "stale", "decision": "help", "restart_probe": null, "result": "expired", "shadow": "help", "targets": 0, "verified": []}
+{"age_ms": null, "case": "missing", "decision": "help", "restart_probe": null, "result": "missing", "shadow": "help", "targets": 0, "verified": []}
+{"age_ms": 0, "case": "wrong", "decision": "help", "restart_probe": null, "result": "accept", "shadow": "help", "targets": 800, "verified": []}
+{"age_ms": 0, "case": "kill_transfer", "decision": "help", "restart_probe": "duplicate", "result": "killed", "shadow": "help", "targets": 300, "verified": []}
+{"age_ms": 0, "case": "kill_open", "decision": "help", "restart_probe": "duplicate", "result": "killed", "shadow": "close", "targets": 440, "verified": [0]}

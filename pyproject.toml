@@ -1,0 +1,5 @@
+[project]
+name = "gw-robotlab-exp-008"
+version = "0.1.0"
+requires-python = "==3.12.*"
+dependencies = ["mujoco==3.17.0", "numpy==2.6.0"]

@@ -1,0 +1,27 @@
+{
+  "configById": {
+    "Plot!drive": {
+      "paths": [
+        {"value":"/joint_states.position[2]","label":"Wrist z (m)","enabled":true,"timestampMethod":"receiveTime"},
+        {"value":"/drive_state.position[2]","label":"Held z target (m)","enabled":true,"timestampMethod":"receiveTime"},
+        {"value":"/joint_states.position[3]","label":"Left jaw (m)","enabled":true,"timestampMethod":"receiveTime"},
+        {"value":"/targets.position[3]","label":"Commanded left jaw (m)","enabled":true,"timestampMethod":"receiveTime"}
+      ],
+      "showXAxisLabels":true, "showYAxisLabels":true, "xAxisVal":"timestamp", "showLegend":true
+    },
+    "RawMessages!events": {"topicPath":"/events"},
+    "RawMessages!tf": {"topicPath":"/tf"},
+    "RawMessages!beams": {"topicPath":"/beams"},
+    "RawMessages!judge": {"topicPath":"/judge"}
+  },
+  "layout": {
+    "direction":"column",
+    "first":"Plot!drive",
+    "second":{
+      "direction":"row",
+      "first":{"direction":"column","first":"RawMessages!events","second":"RawMessages!beams"},
+      "second":{"direction":"column","first":"RawMessages!tf","second":"RawMessages!judge"}
+    }
+  },
+  "globalVariables":{}, "userNodes":{}, "playbackConfig":{"speed":1}
+}

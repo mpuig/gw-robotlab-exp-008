@@ -1,0 +1,70 @@
+<mujoco model="Gravity Works Cartesian Bench">
+  <option timestep=".002" integrator="implicitfast" gravity="0 0 -9.81" cone="elliptic" impratio="10"/>
+  <visual><global offwidth="640" offheight="480"/><quality offsamples="2"/></visual>
+  <default>
+    <geom type="box" friction=".6 .003 .0001" solref=".005 1" solimp=".96 .99 .001" rgba=".2 .24 .26 1"/>
+    <joint type="slide" damping="2"/>
+    <default class="rail">
+      <geom contype="0" conaffinity="0" mass="0" rgba=".42 .48 .5 1"/>
+    </default>
+    <default class="finger">
+      <geom size=".004 .018 .018" mass=".05" friction="1 .003 .0001"/>
+      <joint range=".009 .030"/>
+      <position kp="2500" kv="21" ctrlrange=".009 .030" forcerange="-6 6"/>
+    </default>
+    <default class="bin"><geom rgba=".23 .46 .61 1"/></default>
+  </default>
+  <worldbody>
+    <light pos="-.3 -.35 .95" dir=".3 .35 -1" diffuse=".7 .7 .7"/>
+    <light pos=".4 .4 .8" dir="-.4 -.4 -1" castshadow="false" diffuse=".35 .35 .35"/>
+    <camera name="overview" pos=".62 -.47 .83" xyaxes=".6 .8 0 -.56 .42 .71" fovy="45"/>
+    <geom name="table" pos="0 0 -.02" size=".3 .3 .02" rgba=".86 .85 .79 1"/>
+    <body name="bin" pos="0 .12 0" childclass="bin">
+      <site name="interior" type="box" pos="0 0 .035" size=".06 .05 .03" rgba="0 0 0 0"/>
+      <geom name="floor" size=".065 .055 .0025" pos="0 0 .0025"/>
+      <geom name="west" size=".0025 .055 .03" pos="-.0625 0 .035"/>
+      <geom name="east" size=".0025 .055 .03" pos=".0625 0 .035"/>
+      <geom name="south" size=".06 .0025 .03" pos="0 -.0525 .035"/>
+      <geom name="north" size=".06 .0025 .03" pos="0 .0525 .035"/>
+    </body>
+    <!-- Rear-mounted XY stage. Rails are illustrations, not load-bearing contacts. -->
+    <geom class="rail" pos="-.22 0 .15" size=".014 .013 .15"/>
+    <geom class="rail" pos="-.22 0 .29" size=".016 .24 .012"/>
+    <body name="bridge">
+      <joint name="y" axis="0 1 0" range="-.2 .2"/>
+      <geom class="rail" pos="-.08 0 .265" size=".16 .012 .012" mass=".45"/>
+      <geom class="rail" pos="-.22 0 .28" size=".024 .028 .03" rgba=".14 .17 .19 1"/>
+      <body name="carriage">
+        <joint name="x" axis="1 0 0" range="-.1 .06"/>
+        <geom class="rail" pos="0 0 .265" size=".025 .026 .025" mass=".2" rgba=".14 .17 .19 1"/>
+        <body name="wrist" gravcomp="1">
+          <joint name="z" axis="0 0 1" range=".019 .16"/>
+          <site name="tcp" size=".002" rgba="0 0 0 0"/>
+          <geom class="rail" pos="0 0 .173" size=".009 .009 .14"/>
+          <geom name="palm" pos="0 0 .041" size=".043 .014 .01" mass=".25"/>
+          <body name="left" pos="-.004 0 0" gravcomp="1">
+            <joint name="left" class="finger" axis="-1 0 0"/>
+            <geom class="rail" pos="0 0 .025" size=".004 .01 .008"/>
+            <geom name="left" class="finger"/>
+          </body>
+          <body name="right" pos=".004 0 0" gravcomp="1">
+            <joint name="right" class="finger" axis="1 0 0"/>
+            <geom class="rail" pos="0 0 .025" size=".004 .01 .008"/>
+            <geom name="right" class="finger"/>
+          </body>
+        </body>
+      </body>
+    </body>
+    <body name="part" pos="0 -.12 .015">
+      <freejoint name="free"/>
+      <geom name="block" size=".012 .015 .015" mass=".04" rgba="1 .28 .035 1"/>
+    </body>
+  </worldbody>
+  <actuator>
+    <position joint="x" kp="6000" kv="110" ctrlrange="-.1 .06" forcerange="-40 40"/>
+    <position joint="y" kp="9000" kv="180" ctrlrange="-.2 .2" forcerange="-60 60"/>
+    <position joint="z" kp="6000" kv="90" ctrlrange=".019 .16" forcerange="-8 8"/>
+    <position joint="left" class="finger"/>
+    <position joint="right" class="finger"/>
+  </actuator>
+</mujoco>
